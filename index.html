@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benji's Crown Lab — Charlotte's Premier Hair Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-pale: #F5E9C8;
+  --black: #0A0A0A;
+  --dark: #111111;
+  --dark2: #181818;
+  --dark3: #222222;
+  --light-cream: #F7F2E8;
+  --text-muted: #888880;
+  --text-light: #BBBBAA;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Montserrat', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--black);
+  color: var(--light-cream);
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem 5%;
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 0.5px solid rgba(201,168,76,0.18);
+  transition: padding 0.3s;
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.nav-logo span { font-style: italic; font-weight: 400; }
+.nav-links {
+  display: flex;
+  gap: 2.2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--gold);
+  padding: 0.7rem 1.6rem;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-cta:hover { background: var(--gold-light); }
+
+/* Mobile hamburger */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 200;
+}
+.nav-hamburger span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--gold);
+  transition: transform 0.3s, opacity 0.3s;
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile menu overlay */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(10,10,10,0.98);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 2rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu .nav-links {
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8rem;
+}
+.mobile-menu .nav-links a {
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+}
+.mobile-menu .nav-cta {
+  padding: 1rem 2.5rem;
+  font-size: 0.75rem;
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding-top: 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 60% 40%, rgba(201,168,76,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-left {
+  padding: 6rem 4% 6rem 8%;
+  position: relative;
+  z-index: 2;
+}
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 2rem;
+  height: 1px;
+  background: var(--gold);
+}
+.hero-eyebrow span {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(3.2rem, 5vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--light-cream);
+  margin-bottom: 1.5rem;
+}
+.hero-title em { font-style: italic; color: var(--gold); font-weight: 400; }
+.hero-sub {
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  max-width: 380px;
+  line-height: 1.9;
+  margin-bottom: 2.8rem;
+}
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 3.5rem;
+}
+.btn-primary {
+  display: inline-block;
+  padding: 1rem 2.2rem;
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.btn-primary:hover { background: var(--gold-light); }
+.btn-outline {
+  display: inline-block;
+  padding: 1rem 2.2rem;
+  border: 1px solid rgba(201,168,76,0.5);
+  color: var(--gold);
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,0.06); }
+.hero-badges { display: flex; gap: 2rem; }
+.hero-badge { text-align: center; }
+.hero-badge-num {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+}
+.hero-badge-label {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.hero-right {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+}
+.hero-img-main {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1a1510 0%, #0f0d08 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero-img-main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--black) 0%, transparent 20%);
+}
+.hero-placeholder-art {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-placeholder-art svg { opacity: 0.12; width: 60%; max-width: 320px; }
+.hero-photo-note {
+  position: absolute;
+  bottom: 2.5rem;
+  right: 2.5rem;
+  z-index: 10;
+  background: rgba(10,10,10,0.9);
+  border: 0.5px solid rgba(201,168,76,0.3);
+  padding: 1rem 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.hero-stars { color: var(--gold); font-size: 0.75rem; letter-spacing: 0.1em; }
+.hero-review-text {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+.hero-review-text strong { color: var(--gold); display: block; }
+
+/* PHOTO PLACEHOLDER BOX */
+.photo-placeholder {
+  background: var(--dark3);
+  border: 1px dashed rgba(201,168,76,0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: var(--sans);
+}
+.photo-placeholder svg { opacity: 0.3; }
+
+/* ── ABOUT ── */
+#about {
+  background: var(--light-cream);
+  color: var(--black);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 80vh;
+}
+.about-left {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  height: 80vh;
+  min-height: 500px;
+}
+.about-photo { grid-column: 1; grid-row: 1 / 3; }
+.about-photo-sm { grid-column: 2; }
+.about-photo, .about-photo-sm { overflow: hidden; }
+.about-right { padding: 5rem 8% 5rem 5%; }
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.6rem;
+}
+.section-eyebrow::before {
+  content: '';
+  display: block;
+  width: 2rem;
+  height: 1px;
+  background: var(--gold);
+}
+.section-eyebrow span {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 3.5vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--black);
+  margin-bottom: 1.5rem;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.about-body {
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: #555;
+  line-height: 1.95;
+  max-width: 420px;
+  margin-bottom: 2.2rem;
+}
+.about-sig {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--black);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+.about-title {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #999;
+}
+.btn-dark {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 1rem 2.2rem;
+  background: var(--black);
+  color: var(--light-cream);
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.btn-dark:hover { background: #333; }
+
+/* ── SERVICES ── */
+#services { background: var(--dark); padding: 7rem 8%; }
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-header .section-title { color: var(--light-cream); }
+.section-header .section-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  max-width: 500px;
+  margin: 0 auto;
+}
+.section-header .section-eyebrow { justify-content: center; }
+.section-header .section-eyebrow::before { display: none; }
+.section-header .section-eyebrow::after {
+  content: '';
+  display: block;
+  width: 2rem;
+  height: 1px;
+  background: var(--gold);
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(201,168,76,0.12);
+  border: 1px solid rgba(201,168,76,0.12);
+  margin-bottom: 2.5rem;
+}
+.service-card {
+  background: var(--dark);
+  padding: 2.5rem 2rem;
+  transition: background 0.2s;
+  position: relative;
+}
+.service-card:hover { background: var(--dark2); }
+.service-icon {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(201,168,76,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+.service-icon svg { opacity: 0.7; }
+.service-name {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--light-cream);
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.02em;
+}
+.service-price { font-family: var(--serif); font-size: 1rem; font-style: italic; color: var(--gold); margin-bottom: 0.9rem; }
+.service-desc { font-size: 0.75rem; font-weight: 300; color: var(--text-muted); line-height: 1.8; margin-bottom: 1.6rem; }
+.service-link {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201,168,76,0.3);
+  padding-bottom: 2px;
+  transition: border-color 0.2s;
+}
+.service-link:hover { border-color: var(--gold); }
+.services-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 0.5px solid rgba(201,168,76,0.2);
+  padding: 1.2rem 2rem;
+  background: rgba(201,168,76,0.03);
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.services-note-text {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.services-note-text strong { color: var(--gold); }
+
+/* ── PORTFOLIO ── */
+#portfolio { background: var(--black); padding: 7rem 8%; }
+.portfolio-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 4rem;
+  align-items: start;
+}
+.portfolio-sidebar .section-title { color: var(--light-cream); }
+.portfolio-sidebar .section-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.85;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+}
+.portfolio-filter { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 2.5rem; }
+.filter-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  padding: 0.55rem 0;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 0.5px solid rgba(255,255,255,0.05);
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.filter-btn::before {
+  content: '';
+  display: block;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.2s;
+}
+.filter-btn:hover, .filter-btn.active { color: var(--gold); }
+.filter-btn.active::before { width: 1.2rem; }
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 4px;
+}
+.portfolio-item { overflow: hidden; position: relative; cursor: pointer; }
+.portfolio-item:first-child { grid-column: 1 / 3; grid-row: 1 / 2; }
+.portfolio-item:nth-child(4) { grid-column: 2 / 4; grid-row: 2 / 3; }
+.portfolio-item .photo-placeholder { width: 100%; height: 240px; position: relative; }
+.portfolio-item:first-child .photo-placeholder { height: 320px; }
+.portfolio-item:nth-child(4) .photo-placeholder { height: 260px; }
+.portfolio-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.portfolio-item:hover .portfolio-overlay { opacity: 1; }
+.portfolio-overlay-title { font-family: var(--serif); font-size: 1.1rem; font-style: italic; color: var(--gold-light); letter-spacing: 0.04em; }
+.portfolio-overlay-tag { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 0.3rem; }
+
+/* ── TESTIMONIALS ── */
+#testimonials { background: var(--dark2); padding: 7rem 8%; }
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+.testimonial-card {
+  background: var(--dark);
+  border: 0.5px solid rgba(201,168,76,0.15);
+  padding: 2rem 1.8rem;
+  position: relative;
+}
+.testimonial-quote { font-family: var(--serif); font-size: 3rem; color: var(--gold); line-height: 1; opacity: 0.5; margin-bottom: 0.5rem; display: block; }
+.testimonial-text { font-family: var(--serif); font-size: 1rem; font-style: italic; color: var(--text-light); line-height: 1.7; margin-bottom: 1.5rem; }
+.testimonial-stars { color: var(--gold); font-size: 0.7rem; letter-spacing: 0.1em; margin-bottom: 0.8rem; }
+.testimonial-author { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+.testimonial-author strong { color: var(--light-cream); display: block; margin-bottom: 0.15rem; font-weight: 600; }
+
+/* ── BOOKING ── */
+#book {
+  background: var(--black);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 90vh;
+}
+.book-left {
+  background: var(--dark2);
+  padding: 6rem 6% 6rem 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.book-left::before {
+  content: 'BCL';
+  position: absolute;
+  font-family: var(--serif);
+  font-size: 22rem;
+  font-weight: 300;
+  color: rgba(201,168,76,0.04);
+  bottom: -3rem;
+  right: -2rem;
+  pointer-events: none;
+  line-height: 1;
+}
+.book-left .section-title { color: var(--light-cream); margin-bottom: 1rem; }
+.book-left .section-sub { font-size: 0.8rem; color: var(--text-muted); line-height: 1.9; max-width: 380px; margin-bottom: 2.5rem; }
+.book-details { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.5rem; }
+.book-detail {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+.book-detail::before { content: ''; display: block; width: 6px; height: 6px; background: var(--gold); flex-shrink: 0; }
+.book-detail strong { color: var(--light-cream); font-weight: 500; }
+.book-right { padding: 6rem 8% 6rem 6%; display: flex; flex-direction: column; justify-content: center; }
+.booking-form { display: flex; flex-direction: column; gap: 1.4rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.45rem; }
+.form-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
+.form-input, .form-select, .form-textarea {
+  background: var(--dark2);
+  border: 0.5px solid rgba(201,168,76,0.2);
+  color: var(--light-cream);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 300;
+  padding: 0.85rem 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--gold); }
+.form-input::placeholder { color: rgba(187,187,170,0.3); }
+.form-select option { background: var(--dark2); }
+.form-textarea { resize: vertical; min-height: 90px; }
+.form-submit {
+  padding: 1.1rem 2.5rem;
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  align-self: flex-start;
+  margin-top: 0.4rem;
+}
+.form-submit:hover { background: var(--gold-light); }
+.form-note { font-size: 0.7rem; color: var(--text-muted); margin-top: 0.5rem; }
+
+/* ── CTA BANNER ── */
+#cta {
+  background: var(--gold);
+  padding: 5rem 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.cta-text .section-title { color: var(--black); font-size: clamp(1.8rem, 3vw, 2.8rem); margin-bottom: 0.5rem; }
+.cta-text p { font-size: 0.8rem; color: rgba(10,10,10,0.6); font-weight: 400; }
+.btn-cta-dark {
+  display: inline-block;
+  padding: 1.1rem 2.8rem;
+  background: var(--black);
+  color: var(--gold);
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.btn-cta-dark:hover { background: #2a2a2a; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark);
+  border-top: 0.5px solid rgba(201,168,76,0.15);
+  padding: 3rem 8%;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.footer-brand .nav-logo { font-size: 1.2rem; display: block; margin-bottom: 0.8rem; }
+.footer-tagline { font-size: 0.72rem; color: var(--text-muted); line-height: 1.8; max-width: 240px; margin-bottom: 1.4rem; }
+.footer-socials { display: flex; gap: 1rem; }
+.social-link {
+  width: 34px;
+  height: 34px;
+  border: 0.5px solid rgba(201,168,76,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.social-link:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+.social-link svg { fill: var(--text-muted); width: 14px; height: 14px; }
+.social-link:hover svg { fill: var(--gold); }
+.footer-col h4 { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.footer-col ul li a { font-size: 0.75rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+.footer-col ul li a:hover { color: var(--gold); }
+.footer-col p { font-size: 0.75rem; color: var(--text-muted); line-height: 1.8; }
+.footer-bottom {
+  background: var(--dark);
+  border-top: 0.5px solid rgba(255,255,255,0.05);
+  padding: 1.2rem 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.footer-copy { font-size: 0.68rem; color: rgba(136,136,128,0.5); letter-spacing: 0.06em; }
+.footer-legal { display: flex; gap: 1.5rem; }
+.footer-legal a { font-size: 0.68rem; color: rgba(136,136,128,0.5); text-decoration: none; letter-spacing: 0.06em; }
+.footer-legal a:hover { color: var(--gold); }
+
+/* ── PRICING TABLE ── */
+.pricing-tabs { display: flex; gap: 0; margin-bottom: 0; border-bottom: 1px solid rgba(201,168,76,0.15); flex-wrap: wrap; }
+.ptab {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0.85rem 1.8rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  margin-bottom: -1px;
+}
+.ptab:hover { color: var(--gold); }
+.ptab.active { color: var(--gold); border-bottom-color: var(--gold); }
+.pricing-panel { display: none; }
+.pricing-panel.active { display: block; overflow-x: auto; }
+.pricing-table { width: 100%; border-collapse: collapse; margin-top: 0; min-width: 400px; }
+.pricing-table thead tr { border-bottom: 1px solid rgba(201,168,76,0.2); }
+.pricing-table th { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); padding: 1rem 1.2rem; text-align: left; }
+.pricing-table td { padding: 1.1rem 1.2rem; font-size: 0.8rem; color: var(--text-light); border-bottom: 0.5px solid rgba(255,255,255,0.04); vertical-align: top; line-height: 1.5; }
+.pricing-table tr:hover td { background: rgba(201,168,76,0.03); }
+.pricing-table td:first-child { color: var(--light-cream); font-weight: 500; }
+.price-cell { color: var(--gold) !important; font-family: var(--serif); font-size: 1rem !important; font-style: italic; white-space: nowrap; }
+
+/* ── FAQ ── */
+.faq-list { display: flex; flex-direction: column; margin-top: 3rem; }
+.faq-item { border-bottom: 0.5px solid rgba(201,168,76,0.12); }
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.4rem 0;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--light-cream);
+  text-align: left;
+  letter-spacing: 0.01em;
+  transition: color 0.2s;
+}
+.faq-q:hover { color: var(--gold); }
+.faq-icon { font-size: 1.4rem; color: var(--gold); flex-shrink: 0; transition: transform 0.3s; font-style: normal; font-family: var(--sans); font-weight: 300; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.2s; }
+.faq-item.open .faq-a { max-height: 200px; padding-bottom: 1.2rem; }
+.faq-a p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.9; font-weight: 300; }
+.fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-up.visible { opacity: 1; transform: none; }
+.form-success {
+  display: none;
+  padding: 1.5rem;
+  background: rgba(201,168,76,0.08);
+  border: 0.5px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+/* ════════════════════════════════════════
+   MOBILE RESPONSIVE STYLES
+   ════════════════════════════════════════ */
+@media (max-width: 900px) {
+  /* Nav */
+  .nav-links, .nav-cta { display: none; }
+  .nav-hamburger { display: flex; }
+
+  /* Hero — stack vertically */
+  #hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: 70px;
+  }
+  .hero-left {
+    padding: 3rem 6% 2.5rem;
+    text-align: center;
+  }
+  .hero-eyebrow { justify-content: center; }
+  .hero-eyebrow::before { display: none; }
+  .hero-title { font-size: clamp(2.6rem, 10vw, 4rem); }
+  .hero-sub { max-width: 100%; margin-left: auto; margin-right: auto; }
+  .hero-actions { justify-content: center; }
+  .hero-badges { justify-content: center; gap: 2.5rem; }
+  .hero-right {
+    height: 50vw;
+    min-height: 260px;
+    position: relative;
+  }
+  .hero-photo-note {
+    bottom: 1rem;
+    right: 1rem;
+    padding: 0.7rem 1rem;
+  }
+
+  /* About — stack vertically */
+  #about { grid-template-columns: 1fr; min-height: auto; }
+  .about-left {
+    height: 60vw;
+    min-height: 240px;
+  }
+  .about-right {
+    padding: 3rem 6%;
+    text-align: center;
+  }
+  .about-body { max-width: 100%; }
+  .section-eyebrow { justify-content: center; }
+  .section-eyebrow::before { display: none; }
+  .btn-dark { display: block; text-align: center; }
+
+  /* Services — 1 column */
+  #services { padding: 4rem 6%; }
+  .services-grid { grid-template-columns: 1fr; }
+  .services-note { flex-direction: column; text-align: center; }
+
+  /* Portfolio — stack */
+  #portfolio { padding: 4rem 6%; }
+  .portfolio-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .portfolio-grid { grid-template-columns: 1fr 1fr; }
+  .portfolio-item:first-child { grid-column: 1 / 3; }
+  .portfolio-item:nth-child(4) { grid-column: 1 / 3; }
+
+  /* Testimonials — 1 column */
+  #testimonials { padding: 4rem 6%; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+
+  /* Booking — stack */
+  #book { grid-template-columns: 1fr; min-height: auto; }
+  .book-left { padding: 3.5rem 6%; }
+  .book-left::before { font-size: 12rem; }
+  .book-right { padding: 0 6% 3.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .form-submit { width: 100%; align-self: stretch; }
+
+  /* Pricing */
+  #pricing { padding: 4rem 6% !important; }
+  .ptab { padding: 0.7rem 1.2rem; font-size: 0.62rem; }
+
+  /* FAQ */
+  #faq { padding: 4rem 6% !important; }
+  .faq-q { font-size: 0.9rem; }
+
+  /* CTA */
+  #cta {
+    flex-direction: column;
+    text-align: center;
+    padding: 3.5rem 6%;
+    align-items: center;
+  }
+
+  /* Footer */
+  footer {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 3rem 6%;
+  }
+  .footer-brand { grid-column: 1 / 3; }
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.2rem 6%;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Nav */
+  .nav-logo { font-size: 1.1rem; }
+
+  /* Hero */
+  .hero-title { font-size: clamp(2.2rem, 12vw, 3rem); }
+  .hero-right { height: 60vw; min-height: 220px; }
+  .hero-badges { gap: 1.5rem; }
+  .hero-badge-num { font-size: 1.6rem; }
+
+  /* About */
+  .about-left { height: 70vw; min-height: 200px; }
+
+  /* Services */
+  .service-card { padding: 1.8rem 1.4rem; }
+
+  /* Portfolio — single column */
+  .portfolio-grid { grid-template-columns: 1fr; }
+  .portfolio-item:first-child,
+  .portfolio-item:nth-child(4) { grid-column: 1; }
+  .portfolio-item .photo-placeholder { height: 200px !important; }
+
+  /* Footer */
+  footer { grid-template-columns: 1fr; }
+  .footer-brand { grid-column: 1; }
+
+  /* Pricing tabs scroll */
+  .pricing-tabs { flex-wrap: nowrap; overflow-x: auto; }
+  .ptab { white-space: nowrap; }
+
+  /* Buttons full width on small screens */
+  .hero-actions { flex-direction: column; }
+  .btn-primary, .btn-outline { text-align: center; width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Benji's <span>Crown Lab</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#book">Contact</a></li>
+  </ul>
+  <a href="#book" class="nav-cta">Book Now</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU OVERLAY -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul class="nav-links">
+    <li><a href="#about" class="mobile-link">About</a></li>
+    <li><a href="#services" class="mobile-link">Services</a></li>
+    <li><a href="#pricing" class="mobile-link">Pricing</a></li>
+    <li><a href="#portfolio" class="mobile-link">Portfolio</a></li>
+    <li><a href="#testimonials" class="mobile-link">Reviews</a></li>
+    <li><a href="#faq" class="mobile-link">FAQ</a></li>
+    <li><a href="#book" class="mobile-link">Contact</a></li>
+  </ul>
+  <a href="#book" class="nav-cta mobile-link">Book Now</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span>Charlotte's Crown Specialist</span></div>
+    <h1 class="hero-title">Healthy Hair.<br>Clean Parts.<br><em>Luxury Care.</em></h1>
+    <p class="hero-sub">Precision loc maintenance, protective styling, and scalp care — focused on long-term hair health and growth.</p>
+    <div class="hero-actions">
+      <a href="#book" class="btn-primary">Book Appointment</a>
+      <a href="#services" class="btn-outline">View Services</a>
+    </div>
+    <div class="hero-badges">
+      <div class="hero-badge">
+        <span class="hero-badge-num">100+</span>
+        <span class="hero-badge-label">Happy Clients</span>
+      </div>
+      <div class="hero-badge">
+        <span class="hero-badge-num">5★</span>
+        <span class="hero-badge-label">Rated</span>
+      </div>
+      <div class="hero-badge">
+        <span class="hero-badge-num">5+</span>
+        <span class="hero-badge-label">Years Experience</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-main">
+      <div class="hero-placeholder-art">
+        <svg viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 130 L20 80 L60 40 L100 80 L140 20 L180 80 L180 130 Z" stroke="#C9A84C" stroke-width="2" fill="none"/>
+          <circle cx="60" cy="40" r="6" fill="#C9A84C"/>
+          <circle cx="140" cy="20" r="6" fill="#C9A84C"/>
+          <circle cx="100" cy="80" r="5" fill="#C9A84C"/>
+          <line x1="20" y1="130" x2="180" y2="130" stroke="#C9A84C" stroke-width="2"/>
+        </svg>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;">
+          <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span style="font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(201,168,76,0.35);font-family:var(--sans);">Add Hero Photo</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-photo-note">
+      <div><div class="hero-stars">★★★★★</div></div>
+      <div><div class="hero-review-text"><strong>Loved by 100+ clients</strong>Charlotte, NC</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left">
+    <div class="about-photo photo-placeholder" style="background:#e8e0d0;">
+      <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="rgba(10,10,10,0.2)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      <span style="color:rgba(10,10,10,0.25);">Main Photo</span>
+    </div>
+    <div class="about-photo-sm photo-placeholder" style="background:#d8cfc0;">
+      <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="rgba(10,10,10,0.2)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      <span style="color:rgba(10,10,10,0.25);">Photo 2</span>
+    </div>
+    <div class="about-photo-sm photo-placeholder" style="background:#c8c0b0;">
+      <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="rgba(10,10,10,0.2)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      <span style="color:rgba(10,10,10,0.25);">Photo 3</span>
+    </div>
+  </div>
+  <div class="about-right fade-up">
+    <div class="section-eyebrow"><span>About Benji's Crown Lab</span></div>
+    <h2 class="section-title">More Than a Style.<br><em>It's a Standard.</em></h2>
+    <p class="about-body">At Benji's Crown Lab, we believe healthy hair is the foundation of every style. Every service is performed with precision, patience, and premium care — because your crown deserves nothing less.</p>
+    <span class="about-sig">Benji ♡</span>
+    <span class="about-title">Founder &amp; Loctician</span>
+    <a href="#book" class="btn-dark">Learn More About Me</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow"><span>Services</span></div>
+    <h2 class="section-title" style="color:var(--light-cream);">Care That Goes Deeper.</h2>
+    <p class="section-sub">From starter locs to long-term maintenance, every service is designed to keep your hair healthy, strong, and thriving.</p>
+  </div>
+  <div class="services-grid fade-up">
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="var(--gold)" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 8v8M8 12h8"/></svg></div>
+      <div class="service-name">Loc Retwist &amp; Maintenance</div>
+      <div class="service-price">Starting at $85</div>
+      <p class="service-desc">Clean parts, scalp detox, and a fresh retwist. The ultimate reset for your locs.</p>
+      <a href="#book" class="service-link">Book Now →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="var(--gold)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+      <div class="service-name">Starter Locs</div>
+      <div class="service-price">Starting at $150</div>
+      <p class="service-desc">Begin your loc journey the right way — with a solid foundation and expert guidance.</p>
+      <a href="#book" class="service-link">Book Now →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="var(--gold)" stroke-width="1.5"><path d="M4 4h16v16H4zM4 9h16M9 4v16"/></svg></div>
+      <div class="service-name">Loc Repair &amp; Restoration</div>
+      <div class="service-price">Starting at $120</div>
+      <p class="service-desc">Rebuild and restore damaged or thinning areas back to health.</p>
+      <a href="#book" class="service-link">Book Now →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="var(--gold)" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <div class="service-name">Protective Styles</div>
+      <div class="service-price">Starting at $100</div>
+      <p class="service-desc">Beautiful styles designed with your hair's long-term health in mind.</p>
+      <a href="#book" class="service-link">Book Now →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="var(--gold)" stroke-width="1.5"><path d="M7 16.5c0 1.38 2.24 2.5 5 2.5s5-1.12 5-2.5V12H7v4.5z"/><path d="M17 12c0-1.38-2.24-2.5-5-2.5S7 10.62 7 12"/><path d="M12 3v6.5"/></svg></div>
+      <div class="service-name">Wash + Dry Treatments</div>
+      <div class="service-price">Starting at $65</div>
+      <p class="service-desc">Deep cleansing and moisture restoration for scalp and locs.</p>
+      <a href="#book" class="service-link">Book Now →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="var(--gold)" stroke-width="1.5"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg></div>
+      <div class="service-name">Scalp Care &amp; Aftercare</div>
+      <div class="service-price">Starting at $55</div>
+      <p class="service-desc">Oils, serums, and professional products to support growth and scalp health.</p>
+      <a href="#book" class="service-link">Book Now →</a>
+    </div>
+  </div>
+  <div class="services-note fade-up">
+    <p class="services-note-text"><strong>Appointments fill quickly.</strong> Book early to secure your spot.</p>
+    <a href="#book" class="btn-primary">View Full Service Menu</a>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-layout">
+    <div class="portfolio-sidebar fade-up">
+      <div class="section-eyebrow"><span>Real Results. Real Clients.</span></div>
+      <h2 class="section-title">Healthy Hair.<br><em>Real Confidence.</em></h2>
+      <p class="portfolio-sidebar section-sub">Every photo is a real client who trusted Benji's Crown Lab with their crown.</p>
+      <div class="portfolio-filter">
+        <button class="filter-btn active">All Work</button>
+        <button class="filter-btn">Retwists</button>
+        <button class="filter-btn">Starter Locs</button>
+        <button class="filter-btn">Protective Styles</button>
+        <button class="filter-btn">Before &amp; After</button>
+      </div>
+      <a href="#book" class="btn-outline">Book Your Session</a>
+    </div>
+    <div class="portfolio-grid fade-up">
+      <div class="portfolio-item lb-trigger" data-title="Loc Retwist" data-tag="Charlotte, NC" data-idx="0">
+        <div class="photo-placeholder" style="height:320px;"><svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Featured Work</span></div>
+        <div class="portfolio-overlay"><span class="portfolio-overlay-title">Loc Retwist</span><span class="portfolio-overlay-tag">Charlotte, NC</span></div>
+      </div>
+      <div class="portfolio-item lb-trigger" data-title="Starter Locs" data-tag="Before &amp; After" data-idx="1">
+        <div class="photo-placeholder" style="height:240px;"><svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Portfolio Photo</span></div>
+        <div class="portfolio-overlay"><span class="portfolio-overlay-title">Starter Locs</span><span class="portfolio-overlay-tag">Before &amp; After</span></div>
+      </div>
+      <div class="portfolio-item lb-trigger" data-title="Protective Style" data-tag="Styling" data-idx="2">
+        <div class="photo-placeholder" style="height:240px;"><svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Portfolio Photo</span></div>
+        <div class="portfolio-overlay"><span class="portfolio-overlay-title">Protective Style</span><span class="portfolio-overlay-tag">Styling</span></div>
+      </div>
+      <div class="portfolio-item lb-trigger" data-title="Loc Restoration" data-tag="Repair &amp; Rebuild" data-idx="3">
+        <div class="photo-placeholder" style="height:260px;"><svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Portfolio Photo</span></div>
+        <div class="portfolio-overlay"><span class="portfolio-overlay-title">Loc Restoration</span><span class="portfolio-overlay-tag">Repair &amp; Rebuild</span></div>
+      </div>
+      <div class="portfolio-item lb-trigger" data-title="Wash + Dry Treatment" data-tag="Scalp Care" data-idx="4">
+        <div class="photo-placeholder" style="height:240px;"><svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Portfolio Photo</span></div>
+        <div class="portfolio-overlay"><span class="portfolio-overlay-title">Wash + Dry</span><span class="portfolio-overlay-tag">Treatment</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow"><span>Testimonials</span></div>
+    <h2 class="section-title" style="color:var(--light-cream);">What Clients Are Saying.</h2>
+  </div>
+  <div class="testimonials-grid fade-up">
+    <div class="testimonial-card">
+      <span class="testimonial-quote">"</span>
+      <p class="testimonial-text">Benji is so professional and her work is always neat! My hair has never been healthier.</p>
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-author"><strong>Tiana M.</strong>Loc Retwist Client</div>
+    </div>
+    <div class="testimonial-card">
+      <span class="testimonial-quote">"</span>
+      <p class="testimonial-text">The best loctician in Charlotte! My retwists last longer and my hair has grown so much.</p>
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-author"><strong>Jasmine R.</strong>Maintenance Client</div>
+    </div>
+    <div class="testimonial-card">
+      <span class="testimonial-quote">"</span>
+      <p class="testimonial-text">Clean parts, great energy and amazing results every time. I wouldn't trust anyone else with my locs.</p>
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-author"><strong>Briana L.</strong>Starter Loc Client</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="book">
+  <div class="book-left fade-up">
+    <div class="section-eyebrow"><span>Booking</span></div>
+    <h2 class="section-title">Ready for Your<br><em>Best Hair Yet?</em></h2>
+    <p class="book-left section-sub">Fill out the form and Benji will reach out to confirm your appointment. Spots fill quickly — don't wait.</p>
+    <div class="book-details">
+      <div class="book-detail"><strong>Location:</strong> Charlotte, NC — By Appointment Only</div>
+      <div class="book-detail"><strong>Hours:</strong> Mon – Fri: 9AM – 7PM</div>
+      <div class="book-detail"><strong>Saturday:</strong> 9AM – 5PM</div>
+      <div class="book-detail"><strong>Sunday:</strong> Closed</div>
+    </div>
+    <a href="mailto:hello@benjiscrownlab.com" class="btn-outline">hello@benjiscrownlab.com</a>
+  </div>
+  <div class="book-right">
+    <form class="booking-form" id="bookingForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" type="text" placeholder="First name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input class="form-input" type="text" placeholder="Last name" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input class="form-input" type="tel" placeholder="(704) 555-0100">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Service</label>
+          <select class="form-select form-input" required>
+            <option value="" disabled selected>Select a service</option>
+            <option>Loc Retwist &amp; Maintenance</option>
+            <option>Starter Locs</option>
+            <option>Loc Repair &amp; Restoration</option>
+            <option>Protective Styles</option>
+            <option>Wash + Dry Treatment</option>
+            <option>Scalp Care &amp; Aftercare</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Preferred Date</label>
+          <input class="form-input" type="date" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Additional Notes</label>
+        <textarea class="form-textarea form-input" placeholder="Tell Benji about your hair goals, any concerns, or questions…"></textarea>
+      </div>
+      <button type="submit" class="form-submit">Request Appointment →</button>
+      <p class="form-note">Benji will confirm your appointment within 24 hours.</p>
+      <div class="form-success" id="formSuccess">✦ Your request has been sent! Benji will be in touch within 24 hours.</div>
+    </form>
+  </div>
+</section>
+
+<!-- PRICING TABLE -->
+<section id="pricing" style="background:var(--dark2);padding:7rem 8%;">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow"><span>Pricing</span></div>
+    <h2 class="section-title" style="color:var(--light-cream);">Transparent Pricing.<br><em>No Surprises.</em></h2>
+    <p class="section-sub">All services are customized to your hair — final pricing confirmed at consultation.</p>
+  </div>
+  <div class="pricing-tabs fade-up">
+    <button class="ptab active" data-tab="maintenance">Maintenance</button>
+    <button class="ptab" data-tab="starters">Starter Locs</button>
+    <button class="ptab" data-tab="styles">Styles &amp; Treatments</button>
+  </div>
+  <div class="pricing-panel active" id="tab-maintenance">
+    <table class="pricing-table">
+      <thead><tr><th>Service</th><th>Description</th><th>Duration</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td>Loc Retwist</td><td>Clean parts + fresh retwist, short to medium locs</td><td>2–3 hrs</td><td class="price-cell">From $85</td></tr>
+        <tr><td>Loc Retwist — Long</td><td>Full retwist, longer or thicker locs</td><td>3–4 hrs</td><td class="price-cell">From $115</td></tr>
+        <tr><td>Retwist + Scalp Detox</td><td>Deep cleanse, scalp treatment, and retwist</td><td>3–4 hrs</td><td class="price-cell">From $130</td></tr>
+        <tr><td>Interlock Maintenance</td><td>Interlocking retwist technique</td><td>2–3 hrs</td><td class="price-cell">From $100</td></tr>
+        <tr><td>Loc Repair &amp; Restoration</td><td>Rebuilding thinning or damaged locs</td><td>Varies</td><td class="price-cell">From $120</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pricing-panel" id="tab-starters">
+    <table class="pricing-table">
+      <thead><tr><th>Service</th><th>Description</th><th>Duration</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td>Starter Locs — Comb Coils</td><td>Foundation locs using comb coil method</td><td>3–5 hrs</td><td class="price-cell">From $150</td></tr>
+        <tr><td>Starter Locs — Two Strand Twist</td><td>Starter locs via two-strand twist method</td><td>3–5 hrs</td><td class="price-cell">From $170</td></tr>
+        <tr><td>Starter Locs — Interlocking</td><td>Interlocking starter locs for tighter hold</td><td>4–6 hrs</td><td class="price-cell">From $180</td></tr>
+        <tr><td>First Retwist (after starters)</td><td>First maintenance session post-install</td><td>2–3 hrs</td><td class="price-cell">From $85</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pricing-panel" id="tab-styles">
+    <table class="pricing-table">
+      <thead><tr><th>Service</th><th>Description</th><th>Duration</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td>Protective Styling</td><td>Custom style with health-first approach</td><td>2–4 hrs</td><td class="price-cell">From $100</td></tr>
+        <tr><td>Wash + Dry Treatment</td><td>Deep cleanse and moisture restoration</td><td>1.5–2 hrs</td><td class="price-cell">From $65</td></tr>
+        <tr><td>Scalp Care &amp; Oiling</td><td>Targeted scalp oils and serum treatment</td><td>45 min</td><td class="price-cell">From $55</td></tr>
+        <tr><td>Full Package (Wash + Retwist + Style)</td><td>Complete hair day — wash, retwist, finish</td><td>4–5 hrs</td><td class="price-cell">From $175</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="text-align:center;font-size:0.72rem;color:var(--text-muted);margin-top:2rem;letter-spacing:0.06em;">Prices may vary based on hair length, thickness, and condition. A consultation is included with every first appointment.</p>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--black);padding:7rem 8%;">
+  <div style="max-width:780px;margin:0 auto;">
+    <div class="section-header fade-up" style="text-align:left;">
+      <div class="section-eyebrow" style="justify-content:flex-start;"><span>FAQ</span></div>
+      <h2 class="section-title" style="color:var(--light-cream);">Common Questions.<br><em>Honest Answers.</em></h2>
+    </div>
+    <div class="faq-list fade-up">
+      <div class="faq-item">
+        <button class="faq-q">How often should I get my locs retwisted?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Most clients come in every 4–6 weeks for maintenance. The frequency depends on your loc stage, hair growth rate, and personal preference. Benji will recommend a schedule during your first appointment.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you work on all hair textures?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Yes. Benji's Crown Lab works with all natural hair textures. Whether you have fine, coily, kinky, or thick hair — every service is tailored specifically to your hair type and goals.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What should I do before my appointment?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Come with clean, freshly washed hair if possible — especially for retwist and starter loc appointments. Avoid heavy product buildup. If you're unsure, Benji offers a wash + dry treatment add-on before any service.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you require a deposit to book?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Yes, a deposit is required to secure your appointment and is applied toward your total service cost. This helps ensure Benji's time is protected and your spot is reserved.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What is your cancellation policy?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Please provide at least 48 hours notice for cancellations or rescheduling. Late cancellations or no-shows may result in forfeiture of your deposit. Life happens — just reach out as early as possible.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can I bring my child for a loc appointment?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Yes! Benji works with children as well as adults. Just note during booking that the appointment is for a child so Benji can plan the session time accordingly.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Where is the studio located?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Benji's Crown Lab is located in Charlotte, NC. The exact address is provided upon booking confirmation. The studio is by appointment only — no walk-ins.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,0.92);align-items:center;justify-content:center;flex-direction:column;">
+  <button id="lb-close" aria-label="Close" style="position:fixed;top:1.5rem;right:2rem;background:none;border:none;cursor:pointer;font-size:2rem;color:var(--gold);line-height:1;z-index:1001;">&times;</button>
+  <button id="lb-prev" aria-label="Previous" style="position:fixed;left:1rem;top:50%;transform:translateY(-50%);background:none;border:1px solid rgba(201,168,76,0.3);color:var(--gold);font-size:1.4rem;width:44px;height:44px;cursor:pointer;z-index:1001;">&#8592;</button>
+  <button id="lb-next" aria-label="Next" style="position:fixed;right:1rem;top:50%;transform:translateY(-50%);background:none;border:1px solid rgba(201,168,76,0.3);color:var(--gold);font-size:1.4rem;width:44px;height:44px;cursor:pointer;z-index:1001;">&#8594;</button>
+  <div id="lb-content" style="max-width:680px;width:90%;text-align:center;">
+    <div id="lb-photo" style="width:100%;height:min(480px,60vw);background:var(--dark3);border:1px dashed rgba(201,168,76,0.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.6rem;margin-bottom:1.2rem;">
+      <svg width="40" height="40" fill="none" viewBox="0 0 24 24" stroke="rgba(201,168,76,0.25)" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      <span style="font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(201,168,76,0.3);font-family:var(--sans);">Photo Placeholder</span>
+    </div>
+    <div id="lb-title" style="font-family:var(--serif);font-size:1.5rem;font-style:italic;color:var(--gold-light);margin-bottom:0.25rem;"></div>
+    <div id="lb-tag" style="font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-muted);"></div>
+    <div id="lb-counter" style="font-size:0.65rem;letter-spacing:0.12em;color:rgba(136,136,128,0.4);margin-top:0.8rem;"></div>
+  </div>
+</div>
+
+<!-- CTA BANNER -->
+<section id="cta">
+  <div class="cta-text">
+    <h2 class="section-title">Your Crown Deserves the Best.</h2>
+    <p>Luxury care. Healthy hair. A better you.</p>
+  </div>
+  <a href="#book" class="btn-cta-dark">Book Your Appointment</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="#hero" class="nav-logo">Benji's <span>Crown Lab</span></a>
+    <p class="footer-tagline">Charlotte's premier loc maintenance and protective styling studio. Your crown deserves nothing less.</p>
+    <div class="footer-socials">
+      <a href="#" class="social-link" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <a href="#" class="social-link" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+      </a>
+      <a href="#" class="social-link" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="mailto:hello@benjiscrownlab.com" class="social-link" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg" style="fill:none;width:14px;height:14px;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Services</h4>
+    <ul>
+      <li><a href="#services">Loc Retwist</a></li>
+      <li><a href="#services">Starter Locs</a></li>
+      <li><a href="#services">Loc Repair</a></li>
+      <li><a href="#services">Protective Styles</a></li>
+      <li><a href="#services">Scalp Care</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Connect</h4>
+    <ul>
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">TikTok</a></li>
+      <li><a href="#">Facebook</a></li>
+      <li><a href="#book">Book Appointment</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Location &amp; Hours</h4>
+    <p>Charlotte, NC<br>By appointment only<br><br>Mon – Fri: 9AM – 7PM<br>Sat: 9AM – 5PM<br>Sun: Closed</p>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span class="footer-copy">© 2025 Benji's Crown Lab. All rights reserved.</span>
+  <div class="footer-legal">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+  </div>
+</div>
+
+<script>
+// Fade-in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Portfolio filter
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// Booking form
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const success = document.getElementById('formSuccess');
+  success.style.display = 'block';
+  this.querySelector('.form-submit').disabled = true;
+  this.querySelector('.form-submit').textContent = 'Request Sent ✓';
+  this.querySelector('.form-submit').style.background = 'var(--dark3)';
+  this.querySelector('.form-submit').style.color = 'var(--gold)';
+});
+
+// Pricing tabs
+document.querySelectorAll('.ptab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.pricing-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+  });
+});
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// Lightbox
+const lbItems = Array.from(document.querySelectorAll('.lb-trigger'));
+const lb = document.getElementById('lightbox');
+const lbTitle = document.getElementById('lb-title');
+const lbTag = document.getElementById('lb-tag');
+const lbCounter = document.getElementById('lb-counter');
+let lbCurrent = 0;
+function lbOpen(idx) {
+  lbCurrent = idx;
+  const el = lbItems[idx];
+  lbTitle.textContent = el.dataset.title;
+  lbTag.textContent = el.dataset.tag;
+  lbCounter.textContent = (idx + 1) + ' / ' + lbItems.length;
+  lb.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+function lbClose() { lb.style.display = 'none'; document.body.style.overflow = ''; }
+lbItems.forEach((el, i) => el.addEventListener('click', () => lbOpen(i)));
+document.getElementById('lb-close').addEventListener('click', lbClose);
+document.getElementById('lb-prev').addEventListener('click', () => lbOpen((lbCurrent - 1 + lbItems.length) % lbItems.length));
+document.getElementById('lb-next').addEventListener('click', () => lbOpen((lbCurrent + 1) % lbItems.length));
+lb.addEventListener('click', e => { if (e.target === lb) lbClose(); });
+document.addEventListener('keydown', e => {
+  if (lb.style.display === 'flex') {
+    if (e.key === 'Escape') lbClose();
+    if (e.key === 'ArrowLeft') lbOpen((lbCurrent - 1 + lbItems.length) % lbItems.length);
+    if (e.key === 'ArrowRight') lbOpen((lbCurrent + 1) % lbItems.length);
+  }
+});
+
+// Mobile hamburger menu
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+</script>
+</body>
+</html>
